@@ -212,6 +212,10 @@ class SiteController extends Controller
      */
     public function actionRequestPasswordReset()
     {
+        if (getenv('DEMO_MODE') === 'true') {
+            throw new \yii\web\NotFoundHttpException('Esta opción no está disponible en el modo demostración.');
+        }
+
         $model = new PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
