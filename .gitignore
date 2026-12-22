@@ -9,6 +9,8 @@
 !*-local.php.example
 .env
 .env.*
+!.env.example
+!.env.*.example
 
 # Bases de datos y respaldos (se conserva únicamente el esquema vacío)
 /common/db/
@@ -21,3 +23,12 @@
 # Caches y archivos generados en ejecución
 */runtime/
 */web/assets/
+
+# Archivos del sistema
+Thumbs.db
+
+# Cachés y compilados
+__pycache__/
+*.pyc
+*.pyo
+*.class
