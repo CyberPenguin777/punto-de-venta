@@ -39,7 +39,7 @@ La interfaz administrativa incluye modo claro y modo oscuro con selección persi
 ## Estructura del proyecto
 
 ```text
-punto-de-venta-general/
+punto-de-venta/
 ├── backend/       # Panel administrativo, reportes PDF/Excel y control de inventario
 ├── frontend/      # Interfaz de punto de venta (mostrador) y tickets
 ├── common/        # Modelos compartidos, configuración base y plantillas de correo
@@ -78,3 +78,7 @@ punto-de-venta-general/
 - Las cargas de imágenes validan extensión, MIME real (`finfo`), tamaño (máx. 2 MB), renombrado aleatorio y bloquean ejecución PHP con `.htaccess`.
 - `backend/config/main.php` y los controladores administrativos exigen autenticación (`AccessControl`) y rol administrador; las cookies usan `httpOnly` y `SameSite=Lax`.
 - `YII_DEBUG` permanece en `false` y `YII_ENV` en `prod` por defecto.
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia **BSD-3-Clause**. La estructura base de Yii2 conserva el aviso original de Yii Software LLC en [LICENSE.md](./LICENSE.md).
