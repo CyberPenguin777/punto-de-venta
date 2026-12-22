@@ -1,0 +1,35 @@
+/**
+ * currency-input.css
+ * Consistent styling for premium money inputs.
+ */
+
+.money-input-lg {
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    height: 80px !important;
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.2s ease !important;
+}
+
+.money-input-lg:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+    outline: none !important;
+}
+
+.money-input-md {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    height: 60px !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+}
+
+.money-input-md:focus {
+    border-color: #3b82f6 !important;
+}

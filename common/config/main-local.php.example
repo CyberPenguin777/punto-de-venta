@@ -1,0 +1,18 @@
+<?php
+
+return [
+    'components' => [
+        'db' => [
+            'class' => \yii\db\Connection::class,
+            'dsn' => 'mysql:host=127.0.0.1;port=3306;dbname=pos_general',
+            'username' => 'TU_USUARIO_MYSQL',
+            'password' => 'TU_CONTRASENA_MYSQL',
+            'charset' => 'utf8mb4',
+        ],
+        'mailer' => [
+            'class' => \yii\symfonymailer\Mailer::class,
+            'viewPath' => '@common/mail',
+            'useFileTransport' => true,
+        ],
+    ],
+];

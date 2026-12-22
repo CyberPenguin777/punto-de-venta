@@ -1,0 +1,23 @@
+# Dependencias y temporales
+/vendor/
+/node_modules/
+.DS_Store
+*.log
+
+# Configuración local y secretos
+*-local.php
+!*-local.php.example
+.env
+.env.*
+
+# Bases de datos y respaldos (se conserva únicamente el esquema vacío)
+/common/db/
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+!database/schema.sql
+
+# Caches y archivos generados en ejecución
+*/runtime/
+*/web/assets/

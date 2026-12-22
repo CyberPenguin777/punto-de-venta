@@ -1,0 +1,11 @@
+<?php
+
+$config = [
+    'components' => [
+        'request' => [
+            'cookieValidationKey' => 'REEMPLAZA_CON_UNA_CLAVE_ALEATORIA',
+        ],
+    ],
+];
+
+return $config;
