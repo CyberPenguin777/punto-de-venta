@@ -66,18 +66,20 @@ return [
         if (getenv('DEMO_MODE') === 'true') {
             $request = Yii::$app->request;
             $route = $controller . '/' . $action->id;
-            $allowedWriteRoutes = ['site/login', 'site/logout', 'site/error'];
+            $allowedWriteRoutes = ['site/login', 'site/logout', 'site/error', 'cotizacion/generar-pdf'];
+            $demoMsg = 'Esta opción existe en la aplicación real, pero no está disponible en el modo demostración.';
             if (!$request->isGet && !$request->isHead && !in_array($route, $allowedWriteRoutes, true)) {
-                Yii::$app->session->setFlash('warning', 'Modo demostración: los cambios están deshabilitados.');
                 if ($request->isAjax) {
                     Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-                    Yii::$app->response->statusCode = 403;
+                    Yii::$app->response->statusCode = 200;
                     Yii::$app->response->data = [
                         'ok' => false,
                         'success' => false,
-                        'message' => 'Modo demostración: los cambios están deshabilitados.',
+                        'message' => $demoMsg,
+                        'error' => $demoMsg,
                     ];
                 } else {
+                    Yii::$app->session->setFlash('warning', $demoMsg);
                     Yii::$app->response->redirect($request->referrer ?: ['site/index']);
                 }
                 $event->isValid = false;

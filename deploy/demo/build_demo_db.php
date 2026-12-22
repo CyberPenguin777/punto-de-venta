@@ -111,9 +111,9 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([':hash' => $passwordHash, ':auth_key' => $authKey, ':now' => $now]);
 
-// RBAC mínimo para el usuario demo
-$pdo->exec("INSERT INTO auth_item (name, type, description, created_at, updated_at) VALUES ('admin', 1, 'Administrador', $now, $now);");
-$pdo->exec("INSERT INTO auth_assignment (item_name, user_id, created_at) VALUES ('admin', '1', $now);");
+// RBAC mínimo para el usuario demo (debe coincidir con ProductoController y UserController)
+$pdo->exec("INSERT INTO auth_item (name, type, description, created_at, updated_at) VALUES ('Administrador', 1, 'Administrador', $now, $now);");
+$pdo->exec("INSERT INTO auth_assignment (item_name, user_id, created_at) VALUES ('Administrador', '1', $now);");
 
 // Configuración del negocio ficticio
 $pdo->exec("INSERT INTO configuracion (id, clave, valor) VALUES (1, 'nombre_negocio', 'Distribuidora Comercial Norte');");
