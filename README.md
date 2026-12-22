@@ -45,7 +45,7 @@ punto-de-venta/
 
 ## Puesta en marcha local
 
-1. Instala una versión de PHP compatible con [composer.json](composer.json) y mantenla al día con los parches de seguridad.
+1. Instala una versión de PHP compatible con [composer.json](composer.json) y aplica los parches de seguridad. Elige como mínimo la revisión 8.2.37, 8.3.38, 8.4.29 u 8.5.14 de tu rama.
 2. Instala las dependencias con Composer y revisa el resultado de la auditoría.
    ```bash
    composer install
