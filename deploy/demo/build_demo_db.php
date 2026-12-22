@@ -116,37 +116,40 @@ $pdo->exec("INSERT INTO auth_item (name, type, description, created_at, updated_
 $pdo->exec("INSERT INTO auth_assignment (item_name, user_id, created_at) VALUES ('admin', '1', $now);");
 
 // Configuración del negocio ficticio
-$pdo->exec("INSERT INTO configuracion (id, nombre_negocio) VALUES (1, 'Distribuidora Comercial Norte');");
+$pdo->exec("INSERT INTO configuracion (id, clave, valor) VALUES (1, 'nombre_negocio', 'Distribuidora Comercial Norte');");
+
+// Impuesto base
+$pdo->exec("INSERT INTO impuesto (id, nombre, porcentaje) VALUES (1, 'IVA 16%', 16.00), (2, 'Exento', 0.00);");
 
 // Catálogos base
 $pdo->exec("INSERT INTO categoria (id, nombre) VALUES (1, 'Analgésicos'), (2, 'Higiene personal'), (3, 'Vitaminas');");
-$pdo->exec("INSERT INTO marca (id, nombre) VALUES (1, 'Genérica Norte'), (2, 'Salud Plus');");
-$pdo->exec("INSERT INTO unidad_medida (id, nombre) VALUES (1, 'Caja'), (2, 'Frasco'), (3, 'Pieza');");
-$pdo->exec("INSERT INTO proveedor (id, nombre, contacto, telefono, email) VALUES (1, 'Proveedor Ejemplo S.A.', 'Ana Torres', '555-0101', 'ventas@proveedor-ejemplo.local');");
+$pdo->exec("INSERT INTO marca (id, nombre, descripcion) VALUES (1, 'Genérica Norte', 'Línea genérica'), (2, 'Salud Plus', 'Línea de cuidado personal');");
+$pdo->exec("INSERT INTO unidad_medida (id, nombre, abreviatura) VALUES (1, 'Caja', 'Cja'), (2, 'Frasco', 'Fco'), (3, 'Pieza', 'Pza');");
+$pdo->exec("INSERT INTO proveedor (id, rfc, nombre_comercial, nombre_contacto, telefono, email, activo) VALUES (1, 'XAXX010101000', 'Proveedor Ejemplo S.A.', 'Ana Torres', '555-0101', 'ventas@proveedor-ejemplo.local', 1);");
 
 // Productos ficticios (con algunos bajo stock y próximos a vencer para que el dashboard muestre alertas reales)
 $pdo->exec("
-    INSERT INTO producto (id, categoria_id, marca_id, unidad_medida_id, codigo_barras, codigo_interno, nombre_comercial, nombre_generico, precio_venta, stock_minimo, activo, es_servicio)
+    INSERT INTO producto (id, categoria_id, unidad_id, marca_id, impuesto_id, codigo_interno, codigo_barras, nombre, nombre_generico, stock_minimo, stock_total, precio_compra, precio_venta, es_servicio)
     VALUES
-      (1, 1, 1, 1, '7501000000011', 'INT-001', 'Paracetamol 500 mg (20 tabs)', 'Paracetamol', 45.00, 10, 1, 0),
-      (2, 1, 2, 1, '7501000000028', 'INT-002', 'Ibuprofeno 400 mg (10 tabs)', 'Ibuprofeno', 58.00, 15, 1, 0),
-      (3, 2, 2, 2, '7501000000035', 'INT-003', 'Gel antibacterial 250 ml', 'Alcohol en gel', 38.50, 8, 1, 0),
-      (4, 3, 1, 2, '7501000000042', 'INT-004', 'Vitamina C 1000 mg (30 tabs)', 'Ácido ascórbico', 120.00, 5, 1, 0);
+      (1, 1, 1, 1, 2, 'INT-001', '7501000000011', 'Paracetamol 500 mg (20 tabs)', 'Paracetamol', 10, 32, 24.00, 45.00, 0),
+      (2, 1, 1, 2, 2, 'INT-002', '7501000000028', 'Ibuprofeno 400 mg (10 tabs)', 'Ibuprofeno', 15, 4, 32.00, 58.00, 0),
+      (3, 2, 2, 2, 1, 'INT-003', '7501000000035', 'Gel antibacterial 250 ml', 'Alcohol en gel', 8, 18, 19.50, 38.50, 0),
+      (4, 3, 2, 1, 2, 'INT-004', '7501000000042', 'Vitamina C 1000 mg (30 tabs)', 'Ácido ascórbico', 5, 9, 68.00, 120.00, 0);
 ");
 
 // Lotes ficticios
 $pdo->exec("
-    INSERT INTO lote_producto (id, producto_id, numero_lote, fecha_vencimiento, stock_actual, costo_compra)
+    INSERT INTO lote_producto (id, producto_id, codigo_lote, fecha_vencimiento, precio_compra, stock_actual, estado)
     VALUES
-      (1, 1, 'L-2026-A', '$in180Days', 32, 24.00),
-      (2, 2, 'L-2026-B', '$in45Days', 4, 32.00),
-      (3, 3, 'L-2026-C', '$in180Days', 18, 19.50),
-      (4, 4, 'L-2026-D', '$in45Days', 9, 68.00);
+      (1, 1, 'L-2026-A', '$in180Days', 24.00, 32, 'ACTIVO'),
+      (2, 2, 'L-2026-B', '$in45Days', 32.00, 4, 'ACTIVO'),
+      (3, 3, 'L-2026-C', '$in180Days', 19.50, 18, 'ACTIVO'),
+      (4, 4, 'L-2026-D', '$in45Days', 68.00, 9, 'ACTIVO');
 ");
 
 // Sesión de caja y venta ficticia de hoy
-$pdo->exec("INSERT INTO sesion_caja (id, usuario_id, monto_inicial, fecha_apertura, estado) VALUES (1, 1, 500.00, '$today 08:00:00', 'abierta');");
-$pdo->exec("INSERT INTO venta (id, usuario_id, sesion_caja_id, fecha, total, estado) VALUES (1, 1, 1, '$today 10:15:00', 148.00, 'completada');");
-$pdo->exec("INSERT INTO venta_detalle (id, venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (1, 1, 1, 2, 45.00, 90.00), (2, 1, 2, 1, 58.00, 58.00);");
+$pdo->exec("INSERT INTO sesion_caja (id, usuario_id, fecha_apertura, monto_apertura, monto_esperado_efectivo, estado) VALUES (1, 1, '$today 08:00:00', 500.00, 648.00, 'ABIERTA');");
+$pdo->exec("INSERT INTO venta (id, numero_ticket, fecha, subtotal, impuestos, total, monto_pagado, cambio, metodo_pago, estado, usuario_id, sesion_caja_id, created_at, updated_at) VALUES (1, 'T-2026-0001', '$today 10:15:00', 148.00, 0.00, 148.00, 200.00, 52.00, 'EFECTIVO', 'COMPLETADA', 1, 1, $now, $now);");
+$pdo->exec("INSERT INTO venta_detalle (id, venta_id, producto_id, lote_id, cantidad, precio_unitario, impuesto_porcentaje, subtotal, created_at, updated_at) VALUES (1, 1, 1, 1, 2, 45.00, 0.00, 90.00, $now, $now), (2, 1, 2, 2, 1, 58.00, 0.00, 58.00, $now, $now);");
 
 echo "Base de datos de demostración creada en: $dbFile\n";
