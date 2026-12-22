@@ -1,12 +1,8 @@
 # Punto de venta
 
-Sistema web de punto de venta e inventario desarrollado con **PHP** y **Yii2 Advanced** (MySQL). Centraliza la operación de mostrador (ventas, impresión de tickets y cortes de caja) y la administración de catálogo, lotes, caducidades, proveedores, compras, cotizaciones y reportes exportables en PDF y Excel.
+Desarrollé este sistema para una farmacia local que necesitaba registrar ventas y controlar las existencias por lote. En el mostrador, el lector de códigos agiliza la captura de productos. Al cobrar, el personal puede abrir el cajón de dinero e imprimir el ticket.
 
-## Origen y alcance del proyecto
-
-Este software nació a partir de un trabajo real diseñado para un **negocio farmacéutico local** y entregado en funcionamiento. La entrega incluyó la puesta en marcha del sistema y la integración con el equipo físico de mostrador: **cajón de dinero, impresora de tickets y lector de código de barras**.
-
-> **Nota:** esta versión pública fue limpiada de nombres, logotipos, bases de datos y credenciales de la implementación original. Su arquitectura es **modular y reutilizable**, por lo que puede adaptarse a otros giros comerciales además de farmacias (con soporte opcional para lotes, caducidades y unidades de medida).
+El panel administrativo permite revisar caducidades y consultar los movimientos de cada turno. La aplicación usa PHP con Yii2 Advanced y guarda los datos en MySQL.
 
 ## Vista previa
 
@@ -49,8 +45,8 @@ punto-de-venta/
 
 ## Puesta en marcha local
 
-1. **Requisitos mínimos (seguridad PHP):** usa una versión de PHP parcheada contra las vulnerabilidades de 2026 (`CVE-2026-109618`, `CVE-2026-109619` y `CVE-2026-151070`): **PHP 8.2.37+, 8.3.38+, 8.4.29+ o 8.5.14+**.
-2. Instala las dependencias de PHP con Composer y verifica auditoría:
+1. Instala una versión de PHP compatible con [composer.json](composer.json) y mantenla al día con los parches de seguridad.
+2. Instala las dependencias con Composer y revisa el resultado de la auditoría.
    ```bash
    composer install
    composer audit
