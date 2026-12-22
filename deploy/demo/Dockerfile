@@ -6,6 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libfreetype6-dev \
         libzip-dev \
         libicu-dev \
+        libonig-dev \
         libsqlite3-dev \
         unzip \
         git \
@@ -13,7 +14,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j$(nproc) \
         gd \
         intl \
-        mbstring \
         pdo_sqlite \
         zip \
     && a2enmod rewrite \
