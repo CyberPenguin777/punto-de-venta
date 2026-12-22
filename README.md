@@ -4,9 +4,19 @@ Desarrollé este sistema para una farmacia local que necesitaba registrar ventas
 
 El panel administrativo permite revisar caducidades y consultar los movimientos de cada turno. La aplicación usa PHP con Yii2 Advanced y guarda los datos en MySQL.
 
+## Demostración en línea
+
+Puedes probar la interfaz administrativa en modo de **solo lectura** (base SQLite con datos ficticios, desplegada desde la rama [`demo`](https://github.com/CyberPenguin777/punto-de-venta/tree/demo)):
+
+- **URL:** https://punto-de-venta-ssap.onrender.com
+- **Usuario de prueba:** `demo`
+- **Contraseña:** `DemoPOS2026!`
+
+> Al estar hospedada en el plan gratuito de Render, la primera carga tras un periodo de inactividad puede tardar unos segundos. Las acciones de escritura están deshabilitadas en la demostración.
+
 ## Vista previa
 
-La interfaz administrativa incluye modo claro y modo oscuro con selección persistente desde el menú del perfil.
+La interfaz administrativa incluye modo claro y modo oscuro. Para cambiar de tema, abre el menú del perfil en la esquina superior derecha y selecciona el interruptor de modo claro/oscuro (la preferencia se guarda en el navegador).
 
 | Modo claro | Modo oscuro |
 | :--------- | :---------- |
