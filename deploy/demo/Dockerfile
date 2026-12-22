@@ -43,6 +43,7 @@ RUN php -r ' \
 
 # Crear base de datos SQLite ficticia para la demo
 RUN php deploy/demo/build_demo_db.php \
+    && mkdir -p backend/runtime frontend/runtime backend/web/assets frontend/web/assets \
     && chown -R www-data:www-data backend/runtime frontend/runtime backend/web/assets frontend/web/assets deploy/demo/demo.sqlite \
     && chmod 664 deploy/demo/demo.sqlite
 
