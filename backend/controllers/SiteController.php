@@ -212,6 +212,10 @@ class SiteController extends Controller
      */
     public function actionRequestPasswordReset()
     {
+        if (empty(Yii::$app->params['passwordResetEnabled'])) {
+            throw new \yii\web\NotFoundHttpException('La recuperación de contraseña por correo está deshabilitada hasta configurar un servicio SMTP.');
+        }
+
         $model = new PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
