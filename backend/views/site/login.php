@@ -45,9 +45,12 @@ $this->title = 'Inicio de sesión';
                 <?= Html::submitButton('Iniciar sesión', ['class' => 'btn btn-editorial-primary w-100 py-2', 'name' => 'login-button']) ?>
             </div>
 
+            <!-- Recuperación por correo: descomenta este bloque únicamente después de configurar SMTP real en common/config/main-local.php -->
+            <!--
             <div class="text-center mt-3">
                 <?= Html::a('¿Olvidaste tu contraseña?', ['site/request-password-reset'], ['class' => 'text-decoration-none small', 'style' => 'color: var(--pos-text-muted);']) ?>
             </div>
+            -->
 
         <?php ActiveForm::end(); ?>
 

@@ -215,12 +215,10 @@ class SiteController extends Controller
         $model = new PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
-                // Buscar el usuario para obtener el token generado y redirigir directamente
-                $user = Usuario::findOne(['email' => $model->email, 'status' => Usuario::STATUS_ACTIVE]);
-                if ($user && $user->password_reset_token) {
-                    Yii::$app->session->setFlash('success', 'Usuario verificado correctamente.');
-                    return $this->redirect(['reset-password', 'token' => $user->password_reset_token]);
-                }
+                // Cuando configures SMTP real, el usuario recibirá el enlace por correo.
+                // Nunca redirigir aquí con el token en la URL.
+                Yii::$app->session->setFlash('success', 'Si el correo está registrado, recibirás instrucciones para restablecer tu contraseña.');
+                return $this->goHome();
             }
 
             Yii::$app->session->setFlash('error', 'Lo sentimos, no pudimos procesar la solicitud.');
