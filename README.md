@@ -24,9 +24,20 @@ La interfaz administrativa incluye modo claro y modo oscuro. Para cambiar de tem
 | ![Punto de venta en modo claro](./assets/pos-light.png) | ![Punto de venta en modo oscuro](./assets/pos-dark.png) |
 | ![Catálogo de productos en modo claro](./assets/productos-light.png) | ![Catálogo de productos en modo oscuro](./assets/productos-dark.png) |
 
-| Reportes | Acceso |
-| :------- | :----- |
-| ![Reportes y analítica](./assets/reportes-light.png) | ![Pantalla de inicio de sesión](./assets/login-light.png) |
+<table>
+  <tr>
+    <th width="65%" align="left">Reportes</th>
+    <th width="35%" align="left">Acceso</th>
+  </tr>
+  <tr>
+    <td width="65%" valign="middle">
+      <img src="./assets/reportes-light.png" alt="Reportes y analítica" width="100%">
+    </td>
+    <td width="35%" valign="middle" align="center">
+      <img src="./assets/login-light.png" alt="Pantalla de inicio de sesión" width="100%">
+    </td>
+  </tr>
+</table>
 
 ## Módulos incluidos
 
