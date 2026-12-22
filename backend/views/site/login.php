@@ -17,6 +17,11 @@ $this->title = 'Inicio de sesión';
             <!-- <img src="<?= Yii::getAlias('@web') ?>/img/logos/logo.svg" alt="Logo del negocio" style="max-width: 160px; width: 100%; height: auto; margin-bottom: 8px;"> -->
             <div style="font-size: 36px; color: var(--pos-primary); margin-bottom: 8px;"><i class="fas fa-store"></i></div>
             <h1 class="font-editorial login-title">Iniciar sesión</h1>
+            <?php if (getenv('DEMO_MODE') === 'true'): ?>
+                <div class="alert alert-warning mt-3 mb-0 py-2 px-3 small text-start" role="alert" style="font-size: 0.78rem;">
+                    <strong>Modo demostración (solo lectura).</strong> El usuario y contraseña de prueba están publicados en el <a href="https://github.com/CyberPenguin777/punto-de-venta/tree/demo" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">repositorio</a>.
+                </div>
+            <?php endif; ?>
         </div>
 
         <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>

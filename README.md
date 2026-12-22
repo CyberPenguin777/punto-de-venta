@@ -1,5 +1,10 @@
 # Punto de venta
 
+> **Demostración de solo lectura (rama `demo`):** esta rama incluye la configuración para Render con SQLite y datos ficticios.
+> - **Usuario de prueba:** `demo`
+> - **Contraseña:** `DemoPOS2026!`
+> - **Guía de despliegue:** [deploy/demo/README.md](./deploy/demo/README.md)
+
 Sistema web de punto de venta e inventario desarrollado con **PHP** y **Yii2 Advanced** (MySQL). Centraliza la operación de mostrador (ventas, impresión de tickets y cortes de caja) y la administración de catálogo, lotes, caducidades, proveedores, compras, cotizaciones y reportes exportables en PDF y Excel.
 
 ## Origen y alcance del proyecto

@@ -61,6 +61,29 @@ return [
     'on beforeAction' => function (\yii\base\ActionEvent $event) {
         $action = $event->action;
         $controller = $action->controller->id;
+
+        // Modo demostración (solo lectura) cuando DEMO_MODE=true
+        if (getenv('DEMO_MODE') === 'true') {
+            $request = Yii::$app->request;
+            $route = $controller . '/' . $action->id;
+            $allowedWriteRoutes = ['site/login', 'site/logout', 'site/error'];
+            if (!$request->isGet && !$request->isHead && !in_array($route, $allowedWriteRoutes, true)) {
+                Yii::$app->session->setFlash('warning', 'Modo demostración: los cambios están deshabilitados.');
+                if ($request->isAjax) {
+                    Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+                    Yii::$app->response->statusCode = 403;
+                    Yii::$app->response->data = [
+                        'ok' => false,
+                        'success' => false,
+                        'message' => 'Modo demostración: los cambios están deshabilitados.',
+                    ];
+                } else {
+                    Yii::$app->response->redirect($request->referrer ?: ['site/index']);
+                }
+                $event->isValid = false;
+                return false;
+            }
+        }
         
         // Controladores de Operación Libre (Autorizados a nivel controlador por sus propias reglas RBAC)
         $operativos = ['site', 'pos', 'caja', 'inventario-service'];
