@@ -1,9 +1,9 @@
 # Punto de venta
 
-> **Demostración de solo lectura (rama `demo`):** esta rama incluye la configuración para Render con SQLite y datos ficticios.
+> **Demostración en línea (solo lectura):** https://punto-de-venta-ssap.onrender.com
 > - **Usuario de prueba:** `demo`
 > - **Contraseña:** `DemoPOS2026!`
-> - **Guía de despliegue:** [deploy/demo/README.md](./deploy/demo/README.md)
+> - **Nota:** alojada en el plan gratuito de Render (puede tardar unos segundos en despertar tras inactividad). Guía técnica en [deploy/demo/README.md](./deploy/demo/README.md).
 
 Sistema web de punto de venta e inventario desarrollado con **PHP** y **Yii2 Advanced** (MySQL). Centraliza la operación de mostrador (ventas, impresión de tickets y cortes de caja) y la administración de catálogo, lotes, caducidades, proveedores, compras, cotizaciones y reportes exportables en PDF y Excel.
 
@@ -15,7 +15,7 @@ Este software nació a partir de un trabajo real diseñado para un **negocio far
 
 ## Vista previa
 
-La interfaz administrativa incluye modo claro y modo oscuro con selección persistente desde el menú del perfil.
+La interfaz administrativa incluye modo claro y modo oscuro. Para cambiar de tema, abre el menú del perfil en la esquina superior derecha y selecciona el interruptor de modo claro/oscuro (la preferencia se guarda en el navegador).
 
 | Modo claro | Modo oscuro |
 | :--------- | :---------- |

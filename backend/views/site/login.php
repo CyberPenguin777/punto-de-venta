@@ -20,7 +20,7 @@ $this->title = 'Inicio de sesión';
             <?php if (getenv('DEMO_MODE') === 'true'): ?>
                 <div class="alert alert-warning w-100 mt-3 mb-0 py-2 px-3 small text-center" role="alert" style="font-size: 0.78rem; line-height: 1.45; text-wrap: balance; margin-left: auto; margin-right: auto;">
                     <strong>Modo demostración (solo lectura).</strong><br>
-                    El usuario y contraseña de prueba están publicados en el <a href="https://github.com/CyberPenguin777/punto-de-venta/tree/demo" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">repositorio</a>.
+                    El usuario y contraseña de prueba están publicados en el <a href="https://github.com/CyberPenguin777/punto-de-venta" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">repositorio</a>.
                 </div>
             <?php endif; ?>
         </div>
