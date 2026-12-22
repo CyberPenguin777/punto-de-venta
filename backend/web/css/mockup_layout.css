@@ -81,7 +81,7 @@ body {
 .btn-success { background-color: var(--primary-color); color: white; border: 2px solid white; }
 .btn-block { width: 100%; margin-bottom: 10px; }
 
-/* 1️⃣ LOGIN SCREEN */
+/* 1 LOGIN SCREEN */
 #login-screen {
     height: 100vh;
     display: flex;
