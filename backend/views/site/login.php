@@ -18,8 +18,9 @@ $this->title = 'Inicio de sesión';
             <div style="font-size: 36px; color: var(--pos-primary); margin-bottom: 8px;"><i class="fas fa-store"></i></div>
             <h1 class="font-editorial login-title">Iniciar sesión</h1>
             <?php if (getenv('DEMO_MODE') === 'true'): ?>
-                <div class="alert alert-warning mt-3 mb-0 py-2 px-3 small text-start" role="alert" style="font-size: 0.78rem;">
-                    <strong>Modo demostración (solo lectura).</strong> El usuario y contraseña de prueba están publicados en el <a href="https://github.com/CyberPenguin777/punto-de-venta/tree/demo" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">repositorio</a>.
+                <div class="alert alert-warning w-100 mt-3 mb-0 py-2 px-3 small text-center" role="alert" style="font-size: 0.78rem; line-height: 1.45; text-wrap: balance; margin-left: auto; margin-right: auto;">
+                    <strong>Modo demostración (solo lectura).</strong><br>
+                    El usuario y contraseña de prueba están publicados en el <a href="https://github.com/CyberPenguin777/punto-de-venta/tree/demo" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">repositorio</a>.
                 </div>
             <?php endif; ?>
         </div>
