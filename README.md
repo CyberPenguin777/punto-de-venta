@@ -12,7 +12,7 @@ Puedes probar la interfaz administrativa en modo de **solo lectura** (base SQLit
 - **Usuario de prueba:** `demo`
 - **Contraseña:** `DemoPOS2026!`
 
-> Al estar hospedada en el plan gratuito de Render, la primera carga tras un periodo de inactividad puede tardar unos segundos. Las acciones de escritura están deshabilitadas en la demostración.
+Tras un periodo de inactividad, Render puede tardar cerca de un minuto en iniciar la aplicación. Deja la pestaña abierta mientras carga.
 
 ## Vista previa
 
